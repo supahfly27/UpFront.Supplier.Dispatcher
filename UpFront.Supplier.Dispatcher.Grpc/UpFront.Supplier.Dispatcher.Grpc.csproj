@@ -7,11 +7,14 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Protobuf Include="Protos\greet.proto" GrpcServices="Server" />
+    <PackageReference Include="Grpc.AspNetCore" Version="2.64.0" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0-preview.3" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Grpc.AspNetCore" Version="2.64.0" />
+    <ProjectReference Include="..\UpFront.Supplier.Dispatcher.Services\UpFront.Supplier.Dispatcher.Services.csproj" />
+    <ProjectReference Include="..\UpFront.Supplier.Dispatcher.Data\UpFront.Supplier.Dispatcher.Data.csproj" />
+    <ProjectReference Include="..\UpFront.Supplier.Dispatcher.Model\UpFront.Supplier.Dispatcher.Model.csproj" />
   </ItemGroup>
 
 </Project>

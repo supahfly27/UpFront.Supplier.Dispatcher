@@ -19,4 +19,10 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\UpFront.Supplier.Dispatcher.Services\UpFront.Supplier.Dispatcher.Services.csproj" />
+    <ProjectReference Include="..\UpFront.Supplier.Dispatcher.Data\UpFront.Supplier.Dispatcher.Data.csproj" />
+    <ProjectReference Include="..\UpFront.Supplier.Dispatcher.Model\UpFront.Supplier.Dispatcher.Model.csproj" />
+  </ItemGroup>
+
 </Project>
