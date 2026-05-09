@@ -1,5 +1,6 @@
 namespace UpFront.Supplier.Dispatcher.Services;
 
+using System.Text.Json;
 using UpFront.Supplier.Dispatcher.Data;
 using UpFront.Supplier.Dispatcher.Model;
 
@@ -25,4 +26,10 @@ public class SupplierDispatcherService : ISupplierDispatcherService
 
     public Task<DispatchOrder?> GetDispatchOrderAsync(Guid dispatchId, CancellationToken ct = default) =>
         _data.GetByIdAsync(dispatchId, ct);
+
+    public Task<object?> GetSupplierConfigurationAsync(string supplierId, CancellationToken ct = default) =>
+        throw new NotImplementedException();
+
+    public Task<SupplierConfiguration> SaveSupplierConfigurationAsync(SupplierConfiguration config, CancellationToken ct = default) =>
+        throw new NotImplementedException();
 }

@@ -8,4 +8,5 @@ public class SupplierDispatcherDbContext : DbContext
     public SupplierDispatcherDbContext(DbContextOptions<SupplierDispatcherDbContext> options) : base(options) { }
 
     public DbSet<DispatchOrder> DispatchOrders => Set<DispatchOrder>();
+    public DbSet<SupplierConfiguration> SupplierConfigurations => Set<SupplierConfiguration>();
 }

@@ -25,4 +25,10 @@ public class SupplierDispatcherData : ISupplierDispatcherData
         await _db.SaveChangesAsync(ct);
         return order;
     }
+
+    public Task<SupplierConfiguration?> GetSupplierConfigurationAsync(string supplierId, CancellationToken ct = default) =>
+        throw new NotImplementedException();
+
+    public Task<SupplierConfiguration> SaveSupplierConfigurationAsync(SupplierConfiguration config, CancellationToken ct = default) =>
+        throw new NotImplementedException();
 }
