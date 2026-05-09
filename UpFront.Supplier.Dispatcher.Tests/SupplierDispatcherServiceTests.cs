@@ -62,4 +62,41 @@ public class SupplierDispatcherServiceTests
 
         Assert.Null(result);
     }
+
+    [Fact]
+    public async Task GetSupplierConfigurationAsync_ReturnsSftpConfigurationWhenTypeIsSftp()
+    {
+        var sftp = new SftpConfiguration { Host = "ftp.test.com", Port = 22, Username = "user", Password = "pass", RemotePath = "/out" };
+        var config = new SupplierConfiguration
+        {
+            Id = Guid.NewGuid(),
+            SupplierId = "sup-1",
+            ConfigurationType = ConfigurationType.Sftp,
+            ConfigurationData = JsonSerializer.Serialize(sftp)
+        };
+        _data.GetSupplierConfigurationAsync("sup-1", Arg.Any<CancellationToken>()).Returns(config);
+
+        var result = await _sut.GetSupplierConfigurationAsync("sup-1");
+
+        var typed = Assert.IsType<SftpConfiguration>(result);
+        Assert.Equal("ftp.test.com", typed.Host);
+        Assert.Equal(22, typed.Port);
+    }
+
+    [Fact]
+    public async Task GetSupplierConfigurationAsync_ReturnsEdiConfigurationWhenTypeIsEdi()
+    {
+        var config = new SupplierConfiguration
+        {
+            Id = Guid.NewGuid(),
+            SupplierId = "sup-1",
+            ConfigurationType = ConfigurationType.Edi,
+            ConfigurationData = JsonSerializer.Serialize(new EdiConfiguration())
+        };
+        _data.GetSupplierConfigurationAsync("sup-1", Arg.Any<CancellationToken>()).Returns(config);
+
+        var result = await _sut.GetSupplierConfigurationAsync("sup-1");
+
+        Assert.IsType<EdiConfiguration>(result);
+    }
 }
