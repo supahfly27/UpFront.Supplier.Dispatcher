@@ -14,7 +14,9 @@ public enum ConfigurationType
     Edi = 1
 }
 
-public class SftpConfiguration
+public interface IDispatchConfiguration { }
+
+public class SftpConfiguration : IDispatchConfiguration
 {
     public string Host { get; set; } = string.Empty;
     public int Port { get; set; }
@@ -23,4 +25,4 @@ public class SftpConfiguration
     public string RemotePath { get; set; } = string.Empty;
 }
 
-public class EdiConfiguration { }
+public class EdiConfiguration : IDispatchConfiguration { }
