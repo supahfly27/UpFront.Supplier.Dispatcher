@@ -42,5 +42,5 @@ public class SupplierDispatcherService : ISupplierDispatcherService
     }
 
     public Task<SupplierConfiguration> SaveSupplierConfigurationAsync(SupplierConfiguration config, CancellationToken ct = default) =>
-        throw new NotImplementedException();
+        _data.SaveSupplierConfigurationAsync(config, ct);
 }

@@ -99,4 +99,22 @@ public class SupplierDispatcherServiceTests
 
         Assert.IsType<EdiConfiguration>(result);
     }
+
+    [Fact]
+    public async Task SaveSupplierConfigurationAsync_DelegatesToDataLayer()
+    {
+        var config = new SupplierConfiguration
+        {
+            Id = Guid.NewGuid(),
+            SupplierId = "sup-1",
+            ConfigurationType = ConfigurationType.Sftp,
+            ConfigurationData = "{}"
+        };
+        _data.SaveSupplierConfigurationAsync(config, Arg.Any<CancellationToken>()).Returns(config);
+
+        var result = await _sut.SaveSupplierConfigurationAsync(config);
+
+        Assert.Equal(config.Id, result.Id);
+        await _data.Received(1).SaveSupplierConfigurationAsync(config, Arg.Any<CancellationToken>());
+    }
 }
