@@ -26,4 +26,28 @@ public class SupplierDispatcherServiceTests
         Assert.NotEqual(Guid.Empty, result.Id);
         Assert.NotNull(result.DispatchedAt);
     }
+
+    [Fact]
+    public async Task GetDispatchOrderAsync_ReturnsOrderWhenFound()
+    {
+        var id = Guid.NewGuid();
+        var expected = new DispatchOrder { Id = id, SupplierId = "s1", OrderId = "o1", Status = DispatchStatus.Dispatched };
+        _data.GetByIdAsync(id, Arg.Any<CancellationToken>()).Returns(expected);
+
+        var result = await _sut.GetDispatchOrderAsync(id);
+
+        Assert.NotNull(result);
+        Assert.Equal(id, result.Id);
+    }
+
+    [Fact]
+    public async Task GetDispatchOrderAsync_ReturnsNullWhenNotFound()
+    {
+        var id = Guid.NewGuid();
+        _data.GetByIdAsync(id, Arg.Any<CancellationToken>()).Returns((DispatchOrder?)null);
+
+        var result = await _sut.GetDispatchOrderAsync(id);
+
+        Assert.Null(result);
+    }
 }

@@ -24,5 +24,5 @@ public class SupplierDispatcherService : ISupplierDispatcherService
     }
 
     public Task<DispatchOrder?> GetDispatchOrderAsync(Guid dispatchId, CancellationToken ct = default) =>
-        throw new NotImplementedException();
+        _data.GetByIdAsync(dispatchId, ct);
 }
