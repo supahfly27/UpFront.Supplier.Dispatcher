@@ -1,5 +1,7 @@
 <Solution>
   <Project Path="UpFront.Supplier.Dispatcher.Data/UpFront.Supplier.Dispatcher.Data.csproj" />
+  <Project Path="UpFront.Supplier.Dispatcher.Grpc/UpFront.Supplier.Dispatcher.Grpc.csproj" />
   <Project Path="UpFront.Supplier.Dispatcher.Model/UpFront.Supplier.Dispatcher.Model.csproj" />
   <Project Path="UpFront.Supplier.Dispatcher.Services/UpFront.Supplier.Dispatcher.Services.csproj" />
+  <Project Path="UpFront.Supplier.Dispatcher.Tests/UpFront.Supplier.Dispatcher.Tests.csproj" />
 </Solution>
