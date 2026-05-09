@@ -7,6 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Protobuf Include="Protos\supplier_dispatcher.proto" GrpcServices="Server" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Grpc.AspNetCore" Version="2.64.0" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0-preview.3" />
   </ItemGroup>

@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+option csharp_namespace = "UpFront.Supplier.Dispatcher.Grpc";
+
+package supplier_dispatcher;
+
+service SupplierDispatcher {
+  rpc Dispatch (DispatchRequest) returns (DispatchReply);
+  rpc GetDispatchOrder (GetDispatchOrderRequest) returns (DispatchOrderReply);
+}
+
+message DispatchRequest {
+  string supplier_id = 1;
+  string order_id = 2;
+}
+
+message DispatchReply {
+  string dispatch_id = 1;
+  bool success = 2;
+  string message = 3;
+}
+
+message GetDispatchOrderRequest {
+  string dispatch_id = 1;
+}
+
+message DispatchOrderReply {
+  string dispatch_id = 1;
+  string supplier_id = 2;
+  string order_id = 3;
+  string status = 4;
+}
