@@ -1,0 +1,9 @@
+namespace UpFront.Supplier.Dispatcher.Services;
+
+using UpFront.Supplier.Dispatcher.Model;
+
+public interface ISupplierDispatcherService
+{
+    Task<DispatchOrder> DispatchAsync(string supplierId, string orderId, CancellationToken ct = default);
+    Task<DispatchOrder?> GetDispatchOrderAsync(Guid dispatchId, CancellationToken ct = default);
+}
