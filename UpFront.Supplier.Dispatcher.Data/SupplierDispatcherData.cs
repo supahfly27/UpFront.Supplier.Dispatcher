@@ -27,8 +27,25 @@ public class SupplierDispatcherData : ISupplierDispatcherData
     }
 
     public Task<SupplierConfiguration?> GetSupplierConfigurationAsync(string supplierId, CancellationToken ct = default) =>
-        throw new NotImplementedException();
+        _db.SupplierConfigurations.FirstOrDefaultAsync(c => c.SupplierId == supplierId, ct);
 
-    public Task<SupplierConfiguration> SaveSupplierConfigurationAsync(SupplierConfiguration config, CancellationToken ct = default) =>
-        throw new NotImplementedException();
+    public async Task<SupplierConfiguration> SaveSupplierConfigurationAsync(SupplierConfiguration config, CancellationToken ct = default)
+    {
+        var existing = await _db.SupplierConfigurations
+            .FirstOrDefaultAsync(c => c.SupplierId == config.SupplierId, ct);
+
+        if (existing is null)
+        {
+            config.Id = Guid.NewGuid();
+            _db.SupplierConfigurations.Add(config);
+        }
+        else
+        {
+            existing.ConfigurationType = config.ConfigurationType;
+            existing.ConfigurationData = config.ConfigurationData;
+        }
+
+        await _db.SaveChangesAsync(ct);
+        return existing ?? config;
+    }
 }
