@@ -1,5 +1,6 @@
 namespace UpFront.Supplier.Dispatcher.Tests;
 
+using System.Text.Json;
 using NSubstitute;
 using UpFront.Supplier.Dispatcher.Data;
 using UpFront.Supplier.Dispatcher.Model;
@@ -47,6 +48,17 @@ public class SupplierDispatcherServiceTests
         _data.GetByIdAsync(id, Arg.Any<CancellationToken>()).Returns((DispatchOrder?)null);
 
         var result = await _sut.GetDispatchOrderAsync(id);
+
+        Assert.Null(result);
+    }
+
+    [Fact]
+    public async Task GetSupplierConfigurationAsync_ReturnsNullWhenNotFound()
+    {
+        _data.GetSupplierConfigurationAsync("sup-1", Arg.Any<CancellationToken>())
+             .Returns((SupplierConfiguration?)null);
+
+        var result = await _sut.GetSupplierConfigurationAsync("sup-1");
 
         Assert.Null(result);
     }

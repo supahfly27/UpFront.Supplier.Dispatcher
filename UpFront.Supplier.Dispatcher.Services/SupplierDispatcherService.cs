@@ -27,8 +27,18 @@ public class SupplierDispatcherService : ISupplierDispatcherService
     public Task<DispatchOrder?> GetDispatchOrderAsync(Guid dispatchId, CancellationToken ct = default) =>
         _data.GetByIdAsync(dispatchId, ct);
 
-    public Task<object?> GetSupplierConfigurationAsync(string supplierId, CancellationToken ct = default) =>
-        throw new NotImplementedException();
+    public async Task<object?> GetSupplierConfigurationAsync(string supplierId, CancellationToken ct = default)
+    {
+        var config = await _data.GetSupplierConfigurationAsync(supplierId, ct);
+        if (config is null) return null;
+
+        return config.ConfigurationType switch
+        {
+            ConfigurationType.Sftp => (object?)JsonSerializer.Deserialize<SftpConfiguration>(config.ConfigurationData),
+            ConfigurationType.Edi => (object?)JsonSerializer.Deserialize<EdiConfiguration>(config.ConfigurationData),
+            _ => throw new InvalidOperationException($"Unknown configuration type: {config.ConfigurationType}")
+        };
+    }
 
     public Task<SupplierConfiguration> SaveSupplierConfigurationAsync(SupplierConfiguration config, CancellationToken ct = default) =>
         throw new NotImplementedException();
